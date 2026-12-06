@@ -32,3 +32,10 @@
  .toolbar-actions{position:static;min-width:0;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:none}
  .toolbar-actions button{min-height:44px;min-width:0;overflow-wrap:anywhere}
 }
+
+/* Share the header and checklist rows across adjacent cards. */
+@supports (grid-template-rows:subgrid){
+ .cards .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:12px;align-items:start;min-width:0}
+ .cards .card>.program{grid-row:3;overflow-wrap:anywhere}
+ .cards .card>.document-checklist{grid-row:4;align-self:start}
+}
