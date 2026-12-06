@@ -39,3 +39,10 @@
  .cards .card>.program{grid-row:3;overflow-wrap:anywhere}
  .cards .card>.document-checklist{grid-row:4;align-self:start}
 }
+
+.toolbar-main-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;width:min(100%,390px);margin-inline-end:auto}
+.toolbar-main-actions .toolbar-menu{margin:0}
+.toolbar-main-actions #add,.toolbar-main-actions summary{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 25px;border:1px solid var(--blue);border-radius:12px;background:var(--blue);color:#fff;font:600 13px/1.25 Zakon,Georgia,serif;text-align:center}
+.toolbar-main-actions #add:hover,.toolbar-main-actions summary:hover{background:#174e99}
+.toolbar-main-actions summary::after{position:absolute;inset-inline-end:12px}
+@media(max-width:560px){.toolbar-main-actions{width:100%;grid-template-columns:minmax(0,1fr);margin:0}}
