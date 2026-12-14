@@ -120,7 +120,7 @@
 @media(min-width:900px){.registry-toolbar{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
 @media(min-width:900px){
- .registry-toolbar #add,.registry-toolbar .toolbar-menu>summary{white-space:nowrap;gap:3px;padding-inline:3px;font-size:clamp(9px,1.05vw,12px)}
+ .registry-toolbar #add,.registry-toolbar .toolbar-menu>summary,.registry-toolbar .record-sections>button,.registry-toolbar>#logout{white-space:nowrap;gap:3px;padding-inline:3px;font:600 clamp(9px,1.05vw,12px)/1.2 Zakon,Georgia,serif}
  .registry-toolbar #add .registry-add-icon,.registry-toolbar .toolbar-menu .desktop-nav-icon{font-size:13px}
  .registry-toolbar .toolbar-menu>summary::after{display:none}
 }
