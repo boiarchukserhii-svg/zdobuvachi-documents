@@ -112,7 +112,9 @@
 
 .desktop-nav-icon{display:none}
 @media(min-width:641px){
- .registry-toolbar #add,.registry-toolbar .toolbar-menu>summary,.registry-toolbar .record-sections>button,.registry-toolbar>#logout{flex-direction:column;gap:3px;min-height:57px}
- .registry-toolbar .desktop-nav-icon,.registry-toolbar .mobile-nav-icon,.registry-toolbar .registry-add-icon{display:grid;place-items:center;min-height:19px;font-size:17px;line-height:1}
+ .registry-toolbar #add,.registry-toolbar .toolbar-menu>summary,.registry-toolbar .record-sections>button,.registry-toolbar>#logout{flex-direction:row;gap:5px;min-height:44px;padding-block:5px}
+ .registry-toolbar .desktop-nav-icon,.registry-toolbar .mobile-nav-icon,.registry-toolbar .registry-add-icon{display:grid;place-items:center;min-height:19px;flex:none;font-size:16px;line-height:1}
  .registry-toolbar .record-sections .search-open svg{width:19px;height:19px}
 }
+
+@media(min-width:900px){.registry-toolbar{grid-template-columns:repeat(8,minmax(0,1fr))}}
