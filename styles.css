@@ -52,7 +52,11 @@
 .checklist-pilot .checklist-progress{margin:0 0 6px;color:#365678}
 .checklist-pilot .checklist-line{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}
 .checklist-pilot .checklist-line input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue)}
-.checklist-pilot .checklist-payment{display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin:0;padding:9px 10px 10px;border:1px solid var(--line);border-radius:9px}
+.checklist-pilot .checklist-payment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;margin:0;padding:0;border:0}
+.checklist-pilot .checklist-payment legend{padding:0;margin-bottom:8px}
+.checklist-pilot .checklist-payment label{min-width:0}
+.checklist-pilot .checklist-payment label span{width:100%;min-height:46px;padding:7px 12px;gap:12px;border-radius:9px;text-align:start}
+@media(max-width:640px){.checklist-pilot .checklist-payment{grid-template-columns:minmax(0,1fr)}}
 .checklist-pilot .checklist-payment label{position:relative;display:inline-flex;cursor:pointer}
 .checklist-pilot .checklist-payment input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .checklist-pilot .checklist-payment span{display:grid;place-items:center;min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;text-align:center;background:white}
