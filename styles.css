@@ -117,7 +117,7 @@
  .registry-toolbar .record-sections .search-open svg{width:19px;height:19px}
 }
 
-@media(min-width:900px){.registry-toolbar{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:900px){.registry-toolbar{grid-template-columns:repeat(2,minmax(0,1.25fr)) repeat(6,minmax(0,1fr))}}
 
 @media(min-width:900px){
  .registry-toolbar #add,.registry-toolbar .toolbar-menu>summary,.registry-toolbar .record-sections>button,.registry-toolbar>#logout{white-space:nowrap;gap:3px;padding-inline:2px;font:600 clamp(10.5px,1.15vw,14px)/1.2 Zakon,Georgia,serif}
