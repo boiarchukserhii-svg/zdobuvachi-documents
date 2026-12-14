@@ -84,6 +84,42 @@ function configureChecklistPilot(record){
  update();
 }
 function openEditor(id=null){editing=id;const r=records.find(r=>r.id===id);$('record-form').reset();configureTrashEditor(r);$('form-error').hidden=true;$('editor-title').textContent=r?'Картка здобувача':'Новий здобувач';$('new-note').hidden=!!r;for(const key of ['name','councilNumber','notes'])$(key).value=key==='name'?displayName(r?.name):r?.[key]||'';$('record-program').value=r?.program||'';$('statuses').innerHTML='<h3>Документи та відмітки</h3>'+fields.map(([key,label])=>`<label>${label}<select id="status-${key}">${options(key).map(([v,text])=>`<option value="${v}">${text}</option>`).join('')}</select></label>`).join('');for(const [key]of fields)$('status-'+key).value=r?.statuses[key]||'pending';configureChecklistPilot(r);$('edited').textContent=r?.updatedAt?'Остання зміна: '+date(r.updatedAt):'';$('close').autofocus=true;$('editor').showModal();$('close').focus({preventScroll:true});$('editor').scrollTop=0;$('editor').scrollLeft=0;}
+const phoneToolbar=window.matchMedia('(max-width: 640px)');
+const registryNav=document.querySelector('.registry-toolbar .record-sections');
+const registryActions=document.querySelector('.registry-toolbar .toolbar-menu');
+const trashTab=registryNav.querySelector('[data-list-mode="trash"]');
+const addCandidate=$('add'),logoutButton=$('logout');
+const more=document.createElement('details');
+more.className='registry-more';
+const moreToggle=document.createElement('summary');
+moreToggle.innerHTML='<span class="mobile-nav-icon" aria-hidden="true">⋯</span>Ще';
+const moreMenu=document.createElement('div');
+moreMenu.className='registry-more-menu';
+more.append(moreToggle,moreMenu);
+const placements=[[trashTab,moreMenu],[registryActions,moreMenu],[logoutButton,moreMenu],[addCandidate,document.querySelector('.list-heading')]].map(([node,target])=>{
+ const origin=document.createComment('Основна панель');
+ node.before(origin);
+ return {node,target,origin};
+});
+for(const [selector,icon] of [['[data-list-mode="future"]','▦'],['[data-list-mode="active"]','▤'],['[data-list-mode="archive"]','▣']]){
+ const mark=document.createElement('span');
+ mark.className='mobile-nav-icon';mark.setAttribute('aria-hidden','true');mark.textContent=icon;
+ registryNav.querySelector(selector).prepend(mark);
+}
+function arrangeRegistryToolbar(){
+ more.open=false;
+ registryActions.open=false;
+ if(phoneToolbar.matches){
+  registryNav.append(more);
+  for(const {node,target} of placements)target.append(node);
+ }else{
+  for(const {node,origin} of placements)origin.after(node);
+  more.remove();
+ }
+}
+trashTab.addEventListener('click',()=>{more.open=false;});
+phoneToolbar.addEventListener('change',arrangeRegistryToolbar);
+arrangeRegistryToolbar();
 document.querySelectorAll('[data-list-mode]').forEach(button=>button.onclick=()=>{listMode=button.dataset.listMode;render();});
 $('cards').onclick=e=>{const card=e.target.closest('[data-id]');if(card)openEditor(card.dataset.id);};$('add').onclick=()=>openEditor();$('close').onclick=$('cancel').onclick=()=>$('editor').close();
 $('record-form').onsubmit=async e=>{e.preventDefault();if(records.some(r=>r.id===editing&&r.trashedAt))return;const name=$('name').value.trim(),councilNumber=$('councilNumber').value.trim();if(!name){$('name').focus();return;}const duplicate=councilNumber&&records.some(r=>r.id!==editing&&normalize(r.councilNumber)===normalize(councilNumber));if(duplicate){$('form-error').hidden=false;$('form-error').textContent='Запис із таким номером РСВР уже існує. Перевірте номер.';return;}const prev=records.find(r=>r.id===editing),now=new Date().toISOString(),record={id:editing||('person-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2))),name,program:$('record-program').value.trim(),councilNumber,notes:$('notes').value.trim(),statuses:Object.fromEntries(fields.map(([key])=>[key,$('status-'+key).value])),createdAt:prev?.createdAt||now,updatedAt:now};try{await persist(editing?records.map(r=>r.id===editing?record:r):[...records,record]);$('editor').close();if(!prev){listMode=recordSection(record);render();}message(recordSection(record)==='future'?'Картку збережено в розділі «Майбутні».':recordSection(record)==='archive'?'Усі відмітки виконано. Здобувач відображається в архіві.':prev&&recordSection(prev)!=='active'?'Картку збережено в розділі «Активні».':'Картку збережено.');}catch(err){$('form-error').hidden=false;$('form-error').textContent=err.message;}};
