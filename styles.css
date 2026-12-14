@@ -84,7 +84,11 @@
 .checklist-pilot .checklist-payment span{display:flex;align-items:center;gap:8px}
 .checklist-pilot .checklist-payment span::before{content:"";display:grid;place-items:center;width:18px;height:18px;flex:none;border:1px solid #667f9f;border-radius:4px;background:white;color:#205db4;font-weight:bold}
 .checklist-pilot .checklist-payment input:checked+span::before{content:"✓";border-color:#205db4}
-@media(max-width:640px){.checklist-pilot .status-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .checklist-pilot .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .checklist-pilot .checklist-line{min-width:0;gap:8px;padding-inline:8px}
+ .checklist-pilot .checklist-line span{min-width:0;overflow-wrap:anywhere}
+}
 
 .registry-toolbar .mobile-nav-icon{display:none}
 @media(max-width:640px){
