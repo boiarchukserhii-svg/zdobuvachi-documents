@@ -68,7 +68,7 @@ function configureChecklistPilot(record){
     const caption=document.createElement('span');caption.textContent=value==='notRequired'?'Не передбачено':label;
     option.append(radio,caption);group.append(option);
    }
-   original.after(group);
+   statuses.append(group);
   }else{
    const row=document.createElement('label');row.className='checklist-line';
    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=select.value==='done';
