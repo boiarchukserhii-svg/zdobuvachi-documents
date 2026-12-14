@@ -46,3 +46,18 @@
 .toolbar-main-actions #add:hover,.toolbar-main-actions summary:hover{background:#174e99}
 .toolbar-main-actions summary::after{position:absolute;inset-inline-end:12px}
 @media(max-width:560px){.toolbar-main-actions{width:100%;grid-template-columns:minmax(0,1fr);margin:0}}
+
+.checklist-test-badge{font-size:.8rem;color:#2056a0}
+.checklist-pilot .status-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.checklist-pilot .checklist-progress{margin:0 0 6px;color:#365678}
+.checklist-pilot .checklist-line{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}
+.checklist-pilot .checklist-line input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue)}
+.checklist-pilot .checklist-payment{display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin:0;padding:9px 10px 10px;border:1px solid var(--line);border-radius:9px}
+.checklist-pilot .checklist-payment label{position:relative;display:inline-flex;cursor:pointer}
+.checklist-pilot .checklist-payment input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.checklist-pilot .checklist-payment span{display:grid;place-items:center;min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;text-align:center;background:white}
+.checklist-pilot .checklist-payment input:checked+span{background:#e1edff;border-color:#205db4;color:#173e77}
+.checklist-pilot .checklist-payment input:focus-visible+span{outline:2px solid #205db4;outline-offset:2px}
+.checklist-pilot .dialog-actions{position:sticky;bottom:0;z-index:1;background:white}
+.checklist-pilot #pilot-card-actions{margin-top:18px}
+.checklist-pilot #pilot-card-actions summary{cursor:pointer}
