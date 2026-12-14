@@ -61,3 +61,12 @@
 .checklist-pilot .dialog-actions{position:sticky;bottom:0;z-index:1;background:white}
 .checklist-pilot #pilot-card-actions{margin-top:18px}
 .checklist-pilot #pilot-card-actions summary{cursor:pointer}
+
+.registry-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.registry-toolbar .toolbar-main-actions{display:flex;flex-wrap:wrap;width:auto;margin:0;gap:8px}
+.registry-toolbar .toolbar-main-actions #add,.registry-toolbar .toolbar-main-actions summary{width:auto;white-space:nowrap}
+.registry-toolbar .toolbar-menu{width:auto}
+.registry-toolbar .record-sections{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.registry-toolbar .record-sections button{flex:0 0 auto;min-width:0;min-height:44px;padding:8px 12px;white-space:nowrap}
+.registry-toolbar>#install,.registry-toolbar>#logout{min-height:44px}
+.registry-toolbar>#logout{margin-inline-start:auto}
