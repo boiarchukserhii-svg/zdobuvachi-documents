@@ -85,3 +85,22 @@
 .checklist-pilot .checklist-payment span::before{content:"";display:grid;place-items:center;width:18px;height:18px;flex:none;border:1px solid #667f9f;border-radius:4px;background:white;color:#205db4;font-weight:bold}
 .checklist-pilot .checklist-payment input:checked+span::before{content:"✓";border-color:#205db4}
 @media(max-width:640px){.checklist-pilot .status-grid{grid-template-columns:minmax(0,1fr)}}
+
+.registry-toolbar .mobile-nav-icon{display:none}
+@media(max-width:640px){
+ .registry-toolbar{display:block}
+ .registry-toolbar .record-sections{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+ .registry-toolbar .record-sections>button,.registry-more>summary{display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;padding:5px 1px;font-size:11px;line-height:1.15}
+ .registry-toolbar .mobile-nav-icon{display:grid;place-items:center;min-height:20px;font-size:21px;line-height:1}
+ .registry-toolbar .record-sections .search-open svg{width:19px;height:19px}
+ .registry-more>summary{cursor:pointer;border:1px solid var(--line);border-radius:12px;color:#2056a0;font-weight:600;list-style:none}
+ .registry-more>summary::-webkit-details-marker{display:none}
+ .registry-more[open]>summary{background:#e8f0ff}
+ .registry-more-menu{position:absolute;z-index:3;inset-inline:8px;top:100%;display:grid;gap:6px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 8px 24px #204b8526}
+ .registry-toolbar .registry-more-menu>button,.registry-toolbar .registry-more-menu .toolbar-menu>summary{justify-content:flex-start;min-height:44px;padding-inline:12px;text-align:left}
+ .registry-toolbar .registry-more-menu .toolbar-menu>summary{background:white;color:#2056a0;border-color:var(--line)}
+ .registry-more-menu .toolbar-actions{position:static;min-width:0;margin-top:6px;box-shadow:none}
+ .list-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px}
+ .list-heading #found{grid-column:1;grid-row:2}
+ .list-heading #add{grid-column:2;grid-row:1/span 2;padding:8px 10px;min-height:40px;font-size:12px}
+}
